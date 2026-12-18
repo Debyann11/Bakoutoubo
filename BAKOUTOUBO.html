@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Phone Battle 2016–2026</title>
+<meta name="claude:search" content="Quiz de culture smartphone en solo ou en duo (deux joueurs à tour de rôle) : deviner quel téléphone est sorti en premier, qui a la plus grosse batterie, « qui suis-je » à partir d’une silhouette (encoche, poinçon, Dynamic Island, modules photo), année de sortie, partenaires Leica, Hasselblad, ZEISS. Jouable au clavier.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#0b0a1c;--fg:#f5f5ff;--mut:#a9a9d4;--c1:#ff6900;--c2:#ffb066;--r1:#2f6bff;--r2:#8fb3ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(circle at 10% -10%,#3b1d86,transparent 50%),radial-gradient(circle at 100% 110%,#0b5a7a,transparent 45%);color:var(--fg);font-family:"Avenir Next","Nunito","Segoe UI",system-ui,sans-serif;display:flex;justify-content:center}
+#app{width:min(720px,100%);padding:14px;position:relative;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-weight:800}
+.top b{font-size:1.9rem;letter-spacing:-.02em}.top span{color:var(--mut);font-size:.85rem}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;font-size:.8rem;font-weight:700}
+.vs div:last-child{text-align:right}
+.hp{height:14px;background:#ffffff18;border-radius:9px;overflow:hidden;margin-top:4px}
+.hp i{display:block;height:100%;width:100%;transition:width .45s;border-radius:9px}
+#h1 i{background:linear-gradient(90deg,var(--c1),var(--c2))}#h2 i{background:linear-gradient(90deg,var(--r1),var(--r2));margin-left:auto}
+.vs em{font-style:normal;font-weight:900;color:var(--mut)}
+#tm{height:6px;background:#ffffff14;border-radius:4px;overflow:hidden}#tm i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#35e08a,#ffc233,#ff4560)}
+#q{font-size:1.45rem;font-weight:900;text-align:center;letter-spacing:-.01em}
+#hint{text-align:center;color:var(--mut);min-height:1.3em}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{position:relative;cursor:pointer;background:#ffffff0e;border:2px solid #ffffff1c;border-radius:18px;padding:12px 10px;text-align:center;transition:transform .12s,border-color .12s,background .12s}
+.opt:hover{transform:translateY(-3px);border-color:var(--c2)}
+.opt kbd{position:absolute;top:8px;left:8px;background:#ffffff22;border-radius:7px;padding:1px 8px;font-size:.8rem;font-weight:800}
+.opt b{display:block;font-size:1.05rem;margin-top:4px}.opt small{display:block;color:var(--c2);font-weight:700;min-height:1.2em}
+.opt.good{border-color:#35e08a;background:#35e08a22}.opt.bad{border-color:#ff4560;background:#ff456022}
+.big{max-width:340px;margin:0 auto;text-align:center;width:100%}#rv{font-weight:800;color:var(--c2);min-height:1.4em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0}
+.opts .opt{padding:14px 10px 14px 38px;font-weight:800}
+.ph{width:100%;max-height:230px;display:block}
+#fb{text-align:center;font-weight:800;min-height:1.4em}
+.kb{text-align:center;color:var(--mut);font-size:.78rem}
+kbd{background:#ffffff1c;border-radius:6px;padding:1px 7px;color:#fff;font-family:inherit}
+.ov{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;background:#0b0a1cef;backdrop-filter:blur(8px)}
+.ov[hidden]{display:none}
+h1{margin:0;font-size:clamp(2.2rem,8vw,3.6rem);line-height:.95;font-weight:900;letter-spacing:-.04em;background:linear-gradient(90deg,#ff6900,#ff3cac,#7b5cff,#00d4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:0;font-size:3rem;font-weight:900}
+p{margin:0;color:var(--mut);max-width:34em;line-height:1.45}
+#chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{cursor:pointer;padding:8px 14px;border-radius:30px;font-weight:800;background:#ffffff12;border:2px solid transparent}
+.chip.on{border-color:var(--b);background:linear-gradient(90deg,var(--a),var(--b));color:#fff}
+button{font:inherit;font-weight:900;font-size:1.1rem;padding:.75em 2em;border:0;border-radius:40px;color:#fff;cursor:pointer;background:linear-gradient(90deg,#ff6900,#ff3cac,#7b5cff);box-shadow:0 8px 28px #ff3cac55}
+button:hover{filter:brightness(1.12)}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sc{font-size:3.2rem;font-weight:900}
+@media(max-width:480px){.opts{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{--a:#7b5cff;--b:#ff3cac}
+.grp{font-weight:800;color:var(--mut);font-size:.85rem;margin-bottom:-6px}
+#dnote{font-size:.85rem;min-height:1.2em}
+.vs span{font-size:.8rem}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="top"><b id="sc">0</b><span id="meta"></span></div>
+<div class="vs" id="vs"></div>
+<div id="tm"><i></i></div>
+<div id="q"></div><div id="hint"></div>
+<div id="stage"></div>
+<div id="fb"></div>
+<div class="kb"><kbd>←</kbd> <kbd>→</kbd> duels · <kbd>1</kbd>–<kbd>4</kbd> réponses · <kbd>Entrée</kbd> question suivante</div>
+<div class="ov" id="menu">
+<h1>PHONE<br>BATTLE</h1>
+<p id="intro"></p>
+<div class="grp">Mode de jeu</div><div class="chips" id="cm"></div>
+<div class="grp">Nombre de questions</div><div class="chips" id="cn"></div>
+<p id="dnote"></p>
+<button id="go">Lancer la partie</button>
+<div class="kb"><kbd>←</kbd> <kbd>→</kbd> mode · <kbd>↑</kbd> <kbd>↓</kbd> questions · <kbd>Entrée</kbd> lancer</div>
+</div>
+<div class="ov" id="turn" hidden><h2 id="tt"></h2><p>Passe le clavier : les questions de ce joueur commencent.</p><button id="tgo">Je suis prêt</button><div class="kb"><kbd>Entrée</kbd></div></div>
+<div class="ov" id="over" hidden>
+<h2 id="ot">GAME OVER</h2><p id="om"></p><div class="sc" id="fs">0</div><p id="rec"></p>
+<button id="again">Rejouer</button>
+<div class="kb"><kbd>Entrée</kbd> rejouer · <kbd>Échap</kbd> changer de marque</div>
+</div>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const B=[['Xiaomi','#ff6900','#ffb066'],['Huawei','#e6143c','#ff7a93'],['OPPO','#12c98a','#7dffd0'],['Samsung','#2f6bff','#8fb3ff'],['vivo','#7c4dff','#c3a8ff'],['OnePlus','#f5010c','#ff8a8f'],['Honor','#00b8e6','#8defff'],['Apple','#9aa0b8','#e9ecff']];
+/* n nom, b marque, y année, bat mAh, cut écran, cm modules photo, c couleur, pt partenaire photo, k indice */
+const P=[
+{n:'iPhone 7',b:'Apple',y:2016,bat:1960,cut:'bezel',cm:'single',c:'#33343d',k:'Il supprime la prise jack et passe à un bouton Home tactile.'},
+{n:'Galaxy S7 edge',b:'Samsung',y:2016,bat:3600,cut:'bezel',cm:'single',c:'#9fb4c8',k:'Écran incurvé sur les deux bords et retour du slot microSD.'},
+{n:'Huawei P9',b:'Huawei',y:2016,bat:3000,cut:'bezel',cm:'h2',c:'#b8bcc4',pt:'Leica',k:'Premier double capteur co-signé Leica chez Huawei.'},
+{n:'Xiaomi Mi MIX',b:'Xiaomi',y:2016,bat:4400,cut:'chin',cm:'single',c:'#eeeeee',k:'Quasi sans bords, dos en céramique, design signé Philippe Starck.'},
+{n:'iPhone X',b:'Apple',y:2017,bat:2716,cut:'notch',cm:'v2',c:'#c8ccd2',k:'Inaugure Face ID et l’encoche, sans bouton Home.'},
+{n:'Galaxy S8',b:'Samsung',y:2017,bat:3000,cut:'none',cm:'single',c:'#8a7fd0',k:'Écran Infinity 18,5:9 et bouton dédié à Bixby.'},
+{n:'Mate 20 Pro',b:'Huawei',y:2018,bat:4200,cut:'notch',cm:'sq3',c:'#5b4bc4',k:'Lecteur d’empreintes sous l’écran et charge inversée sans fil.'},
+{n:'Galaxy Note 9',b:'Samsung',y:2018,bat:4000,cut:'none',cm:'h2',c:'#6e5aa8',k:'S Pen avec Bluetooth et grosse batterie de 4000 mAh.'},
+{n:'OnePlus 7 Pro',b:'OnePlus',y:2019,bat:4000,cut:'none',cm:'v3',c:'#3a4562',k:'Caméra selfie pop-up et écran 90 Hz.'},
+{n:'Galaxy S10',b:'Samsung',y:2019,bat:3400,cut:'punch',cm:'h3',c:'#3fb6b2',k:'Premier poinçon dans l’écran de la série S, lecteur ultrasonique.'},
+{n:'iPhone 11 Pro',b:'Apple',y:2019,bat:3046,cut:'notch',cm:'sq3',c:'#4b5a4f',k:'Premier iPhone à triple capteur arrière, puce A13.'},
+{n:'Galaxy Z Fold',b:'Samsung',y:2019,bat:4380,cut:'punch',cm:'v3',c:'#2b3550',fold:1,k:'Premier pliable de Samsung, écran de 7,3 pouces ouvert.'},
+{n:'Galaxy S20 Ultra',b:'Samsung',y:2020,bat:5000,cut:'punch',cm:'bar',c:'#2a2a33',k:'Capteur 108 MP et zoom spatial 100×.'},
+{n:'Xiaomi Mi 10',b:'Xiaomi',y:2020,bat:4780,cut:'punch',cm:'v4',c:'#7fb8d6',k:'Capteur 108 MP, écran incurvé et Snapdragon 865.'},
+{n:'iPhone 12 Pro',b:'Apple',y:2020,bat:2815,cut:'notch',cm:'sq3',c:'#3b4a63',k:'Retour des tranches plates, 5G et MagSafe.'},
+{n:'Mate 40 Pro',b:'Huawei',y:2020,bat:4400,cut:'pill',cm:'ring',c:'#e8e8ee',k:'Kirin 9000 et double poinçon en forme de pilule.'},
+{n:'Xiaomi 12S Ultra',b:'Xiaomi',y:2022,bat:4860,cut:'punch',cm:'ring',c:'#2f3a2f',pt:'Leica',k:'Début du partenariat Xiaomi × Leica avec un capteur 1 pouce.'},
+{n:'iPhone 14 Pro',b:'Apple',y:2022,bat:3200,cut:'island',cm:'sq3',c:'#5a4a7a',k:'Dynamic Island et capteur principal 48 MP.'},
+{n:'iPhone 15 Pro',b:'Apple',y:2023,bat:3274,cut:'island',cm:'sq3',c:'#8a8d92',k:'Cadre en titane et port USB-C, puce A17 Pro.'},
+{n:'Galaxy S23 Ultra',b:'Samsung',y:2023,bat:5000,cut:'punch',cm:'v4',c:'#2e3a2d',k:'Capteur 200 MP et Snapdragon dédié Galaxy.'},
+{n:'OnePlus 11',b:'OnePlus',y:2023,bat:5000,cut:'punch',cm:'ring',c:'#1d6b4c',pt:'Hasselblad',k:'Gros module rond Hasselblad et charge 100 W.'},
+{n:'OPPO Find X6 Pro',b:'OPPO',y:2023,bat:5000,cut:'punch',cm:'ring',c:'#3b3a3a',pt:'Hasselblad',k:'Trois capteurs de 50 MP dont un 1 pouce, réglages Hasselblad.'},
+{n:'Honor Magic6 Pro',b:'Honor',y:2024,bat:5600,cut:'pill',cm:'ring',c:'#2c3d2f',k:'Caméra Falcon et batterie silicium-carbone de 5600 mAh.'},
+{n:'vivo X100 Pro',b:'vivo',y:2024,bat:5400,cut:'punch',cm:'ring',c:'#2d4a7a',pt:'ZEISS',k:'Téléobjectif APO signé ZEISS et Dimensity 9300.'},
+{n:'Pura 70 Ultra',b:'Huawei',y:2024,bat:5200,cut:'punch',cm:'ring',c:'#4a5a2a',pt:'XMAGE',k:'Caméra rétractable et capteur 1 pouce.'},
+{n:'Xiaomi 14 Ultra',b:'Xiaomi',y:2024,bat:5300,cut:'punch',cm:'ring',c:'#1c1c22',pt:'Leica',k:'Ouverture variable sur capteur 1 pouce, optique Leica Summilux.'},
+{n:'Galaxy S24 Ultra',b:'Samsung',y:2024,bat:5000,cut:'punch',cm:'v4',c:'#6e6a62',k:'Cadre en titane et lancement de Galaxy AI.'},
+{n:'iPhone 16 Pro',b:'Apple',y:2024,bat:3582,cut:'island',cm:'sq3',c:'#b99a84',k:'Bouton Camera Control et puce A18 Pro.'},
+{n:'OnePlus 13',b:'OnePlus',y:2025,bat:6000,cut:'punch',cm:'ring',c:'#1d3a56',pt:'Hasselblad',k:'Batterie de 6000 mAh et Snapdragon 8 Elite.'},
+{n:'Xiaomi 15 Ultra',b:'Xiaomi',y:2025,bat:5410,cut:'punch',cm:'ring',c:'#cfd2d6',pt:'Leica',k:'Téléobjectif périscope 200 MP signé Leica.'},
+{n:'Galaxy S25 Ultra',b:'Samsung',y:2025,bat:5000,cut:'punch',cm:'v4',c:'#566a8a',k:'Coins arrondis et Snapdragon 8 Elite for Galaxy.'},
+{n:'iPhone Air',b:'Apple',y:2025,bat:0,cut:'island',cm:'bar1',c:'#cfd3da',k:'Épaisseur de 5,6 mm et un seul capteur au dos.'},
+{n:'Galaxy Z Fold7',b:'Samsung',y:2025,bat:4400,cut:'punch',cm:'v3',c:'#2b3550',fold:1,k:'Ultra fin : 4,2 mm une fois déplié.'}
+];
+let uid=0;
+const lens=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#0b0d18" stroke="#cfd6ff" stroke-width="1.3"/><circle cx="${x}" cy="${y}" r="${r/3}" fill="#4d6bff"/>`;
+function svg(p){const f=p.fold,w=f?104:76,h=168,y=16,bx=8+w+14,Wd=bx+w+8,c=p.c,g='g'+uid++,cx=8+w/2;
+const bz=p.cut==='bezel',ti=bz?14:3,bi=bz?14:p.cut==='chin'?20:3,sy=y+ti;
+let s=`<svg class="ph" viewBox="0 0 ${Wd} 200"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#0b0d18"/></linearGradient></defs>`;
+s+=`<rect x="8" y="${y}" width="${w}" height="${h}" rx="11" fill="#15161f" stroke="${c}" stroke-width="2.5"/><rect x="11" y="${sy}" width="${w-6}" height="${h-ti-bi}" rx="8" fill="url(#${g})"/>`;
+if(f)s+=`<line x1="${cx}" y1="${y+2}" x2="${cx}" y2="${y+h-2}" stroke="#000a" stroke-width="2"/>`;
+const k=f?8+w*.8:cx;
+if(p.cut==='notch')s+=`<rect x="${cx-17}" y="${sy}" width="34" height="9" rx="4" fill="#000"/>`;
+if(p.cut==='pill')s+=`<rect x="20" y="${sy+4}" width="24" height="6" rx="3" fill="#000"/>`;
+if(p.cut==='punch')s+=`<circle cx="${k}" cy="${sy+8}" r="3.2" fill="#000"/>`;
+if(p.cut==='island')s+=`<rect x="${cx-12}" y="${sy+5}" width="24" height="7" rx="3.5" fill="#000"/>`;
+if(bz)s+=`<circle cx="${cx}" cy="${y+h-7}" r="4.5" fill="none" stroke="#ffffff55" stroke-width="1.3"/><rect x="${cx-8}" y="${y+6}" width="16" height="2.5" rx="1" fill="#ffffff44"/>`;
+if(p.cut==='chin')s+=`<circle cx="${cx}" cy="${y+h-9}" r="3" fill="#000"/>`;
+s+=`<rect x="${bx}" y="${y}" width="${w}" height="${h}" rx="11" fill="${c}" stroke="#ffffff55" stroke-width="1.5"/><rect x="${bx}" y="${y}" width="${w}" height="${h}" rx="11" fill="#ffffff14"/>`;
+const L=(a,b,r)=>lens(bx+a,y+b,r),m=p.cm;
+if(m==='single')s+=L(14,14,6);
+if(m==='h2')s+=L(w/2-9,14,6)+L(w/2+9,14,6);
+if(m==='v2')s+=`<rect x="${bx+8}" y="${y+8}" width="16" height="34" rx="8" fill="#0b0d18aa"/>`+L(16,17,5)+L(16,33,5);
+if(m==='h3')s+=L(w/2-18,14,5.5)+L(w/2,14,5.5)+L(w/2+18,14,5.5);
+if(m==='v3'||m==='v4')s+=L(14,14,5)+L(14,32,5)+L(14,50,5)+(m==='v4'?L(14,68,5):'');
+if(m==='sq3')s+=`<rect x="${bx+7}" y="${y+7}" width="38" height="38" rx="10" fill="#0b0d1855" stroke="#ffffff66"/>`+L(18,18,6)+L(18,34,6)+L(34,26,6);
+if(m==='bar')s+=`<rect x="${bx+6}" y="${y+6}" width="${w-12}" height="24" rx="9" fill="#0b0d18bb"/>`+L(20,18,6)+L(38,18,6)+L(56,18,6);
+if(m==='ring')s+=`<circle cx="${bx+w/2}" cy="${y+32}" r="25" fill="#0b0d1866" stroke="#ffffff77" stroke-width="2"/>`+L(w/2-9,y*0+24,6)+L(w/2+9,24,6)+L(w/2,41,6);
+if(m==='bar1')s+=`<rect x="${bx+3}" y="${y+10}" width="${w-6}" height="26" rx="9" fill="#0b0d1888"/>`+L(18,23,7);
+return s+'</svg>'}
+
+const SOC={'iPhone 7':'A10 Fusion','Huawei P9':'Kirin 955','Xiaomi Mi MIX':'Snapdragon 821','iPhone X':'A11 Bionic','Mate 20 Pro':'Kirin 980','OnePlus 7 Pro':'Snapdragon 855','iPhone 11 Pro':'A13 Bionic','Galaxy Z Fold':'Snapdragon 855','Xiaomi Mi 10':'Snapdragon 865','iPhone 12 Pro':'A14 Bionic','Mate 40 Pro':'Kirin 9000','Xiaomi 12S Ultra':'Snapdragon 8+ Gen 1','iPhone 14 Pro':'A16 Bionic','iPhone 15 Pro':'A17 Pro','OnePlus 11':'Snapdragon 8 Gen 2','OPPO Find X6 Pro':'Snapdragon 8 Gen 2','Honor Magic6 Pro':'Snapdragon 8 Gen 3','vivo X100 Pro':'Dimensity 9300','Pura 70 Ultra':'Kirin 9010','Xiaomi 14 Ultra':'Snapdragon 8 Gen 3','iPhone 16 Pro':'A18 Pro','OnePlus 13':'Snapdragon 8 Elite','Xiaomi 15 Ultra':'Snapdragon 8 Elite','iPhone Air':'A19 Pro','Galaxy A80':'Snapdragon 730G','Redmi Note 10 Pro':'Snapdragon 732G','Redmi Note 13 Pro+':'Dimensity 7200 Ultra','Nothing Phone (1)':'Snapdragon 778G+','OPPO Find X':'Snapdragon 845','vivo NEX':'Snapdragon 845'};
+P.find(x=>x.n==='OPPO Find X6 Pro').k='Trois capteurs de 50 MP et réglages Hasselblad.';
+P.push(
+{n:'OPPO Find X',b:'OPPO',y:2018,bat:3730,cut:'none',cm:'v2',c:'#b8322f',k:'Caméras motorisées coulissantes pour un écran sans encoche.'},
+{n:'vivo NEX',b:'vivo',y:2018,bat:4000,cut:'none',cm:'v2',c:'#d9534f',k:'Selfie pop-up motorisé et écran presque sans bords.'},
+{n:'Galaxy A80',b:'Samsung',y:2019,bat:3700,cut:'none',cm:'h3',c:'#c9a0dc',k:'Milieu de gamme à caméra rotative qui sert aussi de selfie.'},
+{n:'Redmi Note 10 Pro',b:'Xiaomi',y:2021,bat:5020,cut:'punch',cm:'sq3',c:'#7d8fa8',k:'Milieu de gamme avec capteur 108 MP et AMOLED 120 Hz.'},
+{n:'Nothing Phone (1)',b:'Nothing',y:2022,bat:4500,cut:'punch',cm:'v2',c:'#e8e8ea',k:'Dos transparent et lumières Glyph.'},
+{n:'Redmi Note 13 Pro+',b:'Xiaomi',y:2023,bat:5000,cut:'punch',cm:'v3',c:'#6b4fd1',k:'Milieu de gamme avec capteur 200 MP et charge 120 W.'});
+P.forEach(p=>p.s=SOC[p.n]);
+/* [question, bonne réponse, 3 fausses, téléphone affiché (optionnel)] */
+const F=[
+['Que signifie « f/1.6 » sur un module photo ?','L’ouverture : plus le chiffre est petit, plus il entre de lumière',['La focale en millimètres','Le nombre de mégapixels','La taille du capteur en pouces']],
+['Un capteur « 1 pouce » mesure réellement environ…','13,2 × 8,8 mm (format hérité des tubes vidéo)',['25,4 mm de diagonale','6 × 4 mm','30 × 20 mm']],
+['Que fait l’OIS ?','Il stabilise physiquement le module ou la lentille',['Il augmente la résolution par logiciel','Il refroidit le capteur','Il active le flash infrarouge']],
+['Que signifie PDAF ?','Autofocus à détection de phase',['Capteur à plage dynamique étendue','Flash infrarouge double','Filtre polarisant numérique']],
+['Le téléobjectif 3,2x du Xiaomi 13 Pro correspond à quelle focale équivalente ?','75 mm',['24 mm','120 mm','50 mm']],
+['iPhone 15 Pro : focale du téléobjectif 3x ?','77 mm',['120 mm','52 mm','24 mm'],'iPhone 15 Pro'],
+['iPhone 16 Pro : focale du téléobjectif 5x (tetraprisme) ?','120 mm',['77 mm','48 mm','200 mm'],'iPhone 16 Pro'],
+['Galaxy S24 Ultra : zoom optique du périscope ?','5x',['10x','2x','4x'],'Galaxy S24 Ultra'],
+['Galaxy S23 Ultra : zoom optique du périscope ?','10x',['5x','3x','4x'],'Galaxy S23 Ultra'],
+['Xiaomi 14 Ultra : plage d’ouverture du capteur principal 1 pouce ?','f/1.63 à f/4.0',['f/1.9 fixe','f/2.4 à f/8','f/1.0 fixe'],'Xiaomi 14 Ultra'],
+['Xiaomi 12S Ultra : ouverture du capteur 1 pouce ?','f/1.9',['f/1.4','f/2.4','f/1.0'],'Xiaomi 12S Ultra'],
+['iPhone 14 Pro : focale du capteur principal 48 MP ?','24 mm, f/1.78',['26 mm, f/1.6','28 mm, f/2.2','35 mm, f/1.8'],'iPhone 14 Pro'],
+['iPhone 11 Pro : ouverture du capteur principal ?','f/1.8',['f/1.6','f/2.4','f/1.5'],'iPhone 11 Pro'],
+['iPhone 12 Pro : ouverture du capteur principal ?','f/1.6',['f/1.8','f/2.2','f/1.4'],'iPhone 12 Pro'],
+['Quel type de capteur 108 MP équipe le Galaxy S20 Ultra et le Mi 10 ?','Un capteur Samsung ISOCELL',['Un Sony IMX989 1 pouce','Un Omnivision 1/2 pouce','Un Canon CMOS'],'Xiaomi Mi 10'],
+['Le Sony IMX989 est un capteur de quel format ?','1 pouce, 50 MP',['1/2 pouce, 12 MP','1/1,3 pouce, 200 MP','2/3 pouce, 108 MP']],
+['Galaxy Note 9 : ouverture variable f/1.5 – f/2.4. Laquelle en pleine lumière ?','f/2.4',['f/1.5','f/4','f/1.0'],'Galaxy Note 9'],
+['Honor Magic6 Pro : zoom du périscope de 180 MP ?','2,5x',['5x','10x','3,2x'],'Honor Magic6 Pro'],
+['vivo X100 Pro : focale du téléobjectif APO ZEISS ?','100 mm (4,3x)',['75 mm (3,2x)','120 mm (5x)','52 mm (2x)'],'vivo X100 Pro'],
+['Xiaomi 15 Ultra : résolution du périscope Leica ?','200 MP',['50 MP','108 MP','12 MP'],'Xiaomi 15 Ultra'],
+['OnePlus 13 : résolution de chacune de ses 3 caméras ?','50 MP',['48 MP','200 MP','12 MP'],'OnePlus 13'],
+['Mate 20 Pro : résolution du capteur principal ?','40 MP',['12 MP','48 MP','50 MP'],'Mate 20 Pro'],
+['OnePlus 7 Pro : résolution du capteur principal ?','48 MP',['12 MP','40 MP','108 MP'],'OnePlus 7 Pro'],
+['Quelle puce équipe l’iPhone 15 Pro, première en 3 nm ?','A17 Pro',['A16 Bionic','A15 Bionic','M2'],'iPhone 15 Pro'],
+['Le Snapdragon 8 Elite introduit…','Des cœurs CPU Oryon conçus par Qualcomm',['Un GPU Mali','Des cœurs Cortex-X5 ARM','Une gravure 7 nm']],
+['Dimensity 9300 : particularité du CPU ?','Uniquement des gros cœurs (4 X4 + 4 A720)',['4 gros cœurs + 4 petits','Un seul cœur','Des cœurs Oryon']],
+['Le Kirin 9000 du Mate 40 Pro était gravé en…','5 nm chez TSMC',['7 nm chez SMIC','4 nm chez Samsung','10 nm chez Intel'],'Mate 40 Pro'],
+['Les puces Kirin sont conçues par…','HiSilicon (Huawei)',['MediaTek','Samsung LSI','Unisoc']],
+['Galaxy S23 Ultra : quelle puce dédiée Galaxy ?','Snapdragon 8 Gen 2 for Galaxy',['Exynos 2300','Snapdragon 888','Dimensity 9200'],'Galaxy S23 Ultra'],
+['Redmi Note 13 Pro+ : quelle charge rapide ?','120 W HyperCharge',['33 W','65 W','240 W'],'Redmi Note 13 Pro+'],
+['Galaxy A80 : particularité de sa caméra ?','Un module qui pivote et sert de selfie',['Une caméra pop-up verticale','Une caméra sous l’écran','Un capteur 200 MP'],'Galaxy A80'],
+['LTPO sur un écran signifie…','Une fréquence de rafraîchissement variable (ex. 1–120 Hz)',['Un verre ultra-fin pliable','Une charge inversée','Une résolution 8K']],
+['UTG, dans un pliable, désigne…','Un verre ultra-fin (Ultra Thin Glass)',['Un processeur graphique','Une charnière en titane','Un capteur ultra grand-angle'],'Galaxy Z Fold7'],
+['L’anode silicium-carbone dans une batterie apporte…','Plus de capacité (mAh) dans le même volume',['La charge magnétique','Un écran plus lumineux','Un refroidissement actif']],
+['Une chambre à vapeur (vapor chamber) sert à…','Évacuer la chaleur de la puce',['Stabiliser la vidéo','Amplifier la 5G','Recharger sans fil']],
+['Teardown de l’iPhone X : forme de la batterie ?','En L, avec deux cellules',['Ronde','Triangulaire','En bande de trois cellules'],'iPhone X'],
+['iFixit a donné au Galaxy Fold (2019) une réparabilité de…','2/10',['8/10','5/10','10/10'],'Galaxy Z Fold'],
+['Fairphone 4 : note de réparabilité iFixit ?','10/10',['4/10','6/10','8/10']],
+['Teardown de l’iPhone 7 : que remplace le bouton Home mécanique ?','Un bouton tactile avec retour Taptic Engine',['Un capteur ultrasonique','Un lecteur Face ID','Un joystick'],'iPhone 7'],
+['Dans un teardown, le « SoC » est…','La puce qui regroupe CPU, GPU et NPU',['L’antenne 5G','Le module caméra','La nappe d’écran']],
+['Dans un teardown, la batterie d’un flagship est souvent fixée par…','Des languettes adhésives « stretch release » ou de la colle',['Des vis uniquement','Des clips métalliques','Un aimant']]
+];
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),pick=a=>a[Math.floor(Math.random()*a.length)];
+const bi=n=>P.find(x=>x.n===n);
+let bag=[],used=new Set();
+function gen(){
+if(Math.random()<.45){if(!bag.length)bag=sh(F.map((_,i)=>i));const i=bag.pop(),f=F[i],o=sh([f[1],...f[2]]);return{key:'f'+i,txt:f[0],ph:f[3]?[bi(f[3])]:[],o,ans:o.indexOf(f[1]),rev:f[1],nm:f[3]}}
+const t=pick(['who','who','first','bat','year','part','chip','chip2']);
+if(t==='who'){const a=pick(P),o=sh([a,...sh(P.filter(x=>x!==a)).slice(0,3)]);return{key:'w'+a.n,txt:'Qui suis-je ?',hint:a.k,ph:[a],hide:1,o:o.map(x=>x.n),ans:o.indexOf(a),rev:a.n+' · '+a.y}}
+if(t==='year'){const a=pick(P),ys=[a.y];while(ys.length<4){const v=2016+Math.floor(Math.random()*11);if(!ys.includes(v))ys.push(v)}ys.sort();return{key:'y'+a.n,txt:'En quelle année est sorti ce téléphone ?',hint:a.k,ph:[a],o:ys,ans:ys.indexOf(a.y),rev:a.n+' · '+a.b,nm:a.n}}
+if(t==='part'){const a=pick(P.filter(x=>x.pt)),o=['Leica','Hasselblad','ZEISS','XMAGE'];return{key:'p'+a.n,txt:'Quel partenaire photo pour ce téléphone ?',hint:a.b+' · '+a.y,ph:[a],o,ans:o.indexOf(a.pt),rev:a.n+' × '+a.pt,nm:a.n}}
+if(t==='chip'){const a=pick(P.filter(x=>x.s)),pool=[...new Set(P.filter(x=>x.s).map(x=>x.s))],o=sh([a.s,...sh(pool.filter(v=>v!==a.s)).slice(0,3)]);return{key:'c'+a.n,txt:'Quelle puce équipe ce téléphone ?',hint:a.b+' · '+a.y,ph:[a],o,ans:o.indexOf(a.s),rev:a.n+' · '+a.s,nm:a.n}}
+if(t==='chip2'){const a=pick(P.filter(x=>x.s)),o=sh([a,...sh(P.filter(x=>x.s&&x.s!==a.s)).slice(0,3)]);return{key:'d'+a.n,txt:'Lequel embarque la puce '+a.s+' ?',hint:'',ph:[],o:o.map(x=>x.n),ans:o.indexOf(a),rev:a.n+' · '+a.s}}
+let a,b;if(t==='bat'){do{a=pick(P);b=pick(P)}while(!a.bat||!b.bat||Math.abs(a.bat-b.bat)<400);return{key:'b'+a.n+b.n,txt:'Lequel a la plus grosse batterie ?',ph:[a,b],duel:1,ans:a.bat>b.bat?0:1,inf:[a.bat+' mAh',b.bat+' mAh']}}
+do{a=pick(P);b=pick(P)}while(a.y===b.y);const first=Math.random()<.6;return{key:'f'+a.n+b.n,txt:first?'Lequel est sorti en premier ?':'Lequel est le plus récent ?',ph:[a,b],duel:1,ans:(a.y<b.y)===first?0:1,inf:[a.y+' · '+a.b,b.y+' · '+b.b]}}
+function mk(){for(let i=0;i<40;i++){const q=gen();if(!used.has(q.key)){used.add(q.key);return q}}used.clear();return gen()}
+const FB_OK=['Touché !','Excellent !','Dans le mille !','Quelle culture !'],FB_KO=['Raté…','Aïe.','Pas cette fois.'];
+let mode='solo',N=20,state='menu',Q,lock=0,tl=15,tm,nx,sc=[0,0],cur=0,streak=0,bat=100,n=0,best=0,shown={};
+try{best=+localStorage.getItem('pb_best')||0}catch(e){}
+const MODES=[['Solo','solo'],['Duo battle','duo']],NS=[10,20,30,50];
+function chip(par,label,fn){const d=document.createElement('div');d.className='chip';d.textContent=label;d.onclick=fn;par.appendChild(d);return d}
+MODES.forEach((m,i)=>chip($('cm'),m[0],()=>{mode=m[1];sync()}));NS.forEach(v=>chip($('cn'),v,()=>{N=v;sync()}));
+function sync(){[...$('cm').children].forEach((c,i)=>c.classList.toggle('on',MODES[i][1]===mode));[...$('cn').children].forEach((c,i)=>c.classList.toggle('on',NS[i]===N));
+$('dnote').textContent=mode==='duo'?`Duo : le joueur 1 répond aux ${N/2} premières questions, puis le joueur 2 aux ${N/2} suivantes. Le meilleur score gagne.`:'Solo : 100 % de batterie, chaque erreur coûte 10 %. Termine les questions pour gagner.'}
+$('intro').textContent=`${P.length} smartphones de 2016 à 2026 (flagships et milieux de gamme innovants) : duels, silhouettes, puces, capteurs, ouvertures, focales, innovations et teardowns.`;
+sync();$('go').onclick=start;$('again').onclick=start;$('tgo').onclick=ready;
+const bar=(l,w,c,on)=>`<div style="opacity:${on?1:.45}"><span>${l}</span><div class="hp"><i style="width:${w}%;background:${c}"></i></div></div>`;
+function hud(){const d=mode==='duo',h=N/2;$('sc').textContent=d?`J1 ${sc[0]} · J2 ${sc[1]}`:sc[0];
+$('meta').textContent=(d?`Joueur ${cur+1} · `:'')+`Question ${n}/${N} · série ×${streak}`;
+$('vs').innerHTML=d?bar('Joueur 1',Math.min(n,h)/h*100,'var(--c1)',cur===0)+'<em>VS</em>'+bar('Joueur 2',Math.max(0,n-h)/h*100,'var(--r1)',cur===1):bar('Batterie '+bat+' %',bat,bat>50?'#35e08a':bat>25?'#ffc233':'#ff4560',1)+'<em></em>'+bar('Progression',n/N*100,'var(--r1)',1)}
+function start(){clearInterval(tm);clearTimeout(nx);sc=[0,0];streak=0;bat=100;n=0;cur=0;shown={};used.clear();bag=[];state='play';$('menu').hidden=$('over').hidden=$('turn').hidden=true;if(document.activeElement)document.activeElement.blur();next()}
+function ready(){if(state!=='turn')return;$('turn').hidden=true;state='play';if(document.activeElement)document.activeElement.blur();next()}
+function next(){clearTimeout(nx);if(state!=='play')return;if(n>=N)return end();
+if(mode==='duo'&&(n===0||n===N/2)&&!shown[n]){shown[n]=1;cur=n?1:0;state='turn';hud();$('tt').textContent='Joueur '+(cur+1)+', à toi !';$('turn').hidden=false;setTimeout(()=>$('tgo').focus(),50);return}
+Q=mk();n++;cur=mode==='duo'&&n>N/2?1:0;lock=0;tl=15;$('fb').textContent='';$('q').textContent=Q.txt;$('hint').textContent=Q.hint||'';
+const st=$('stage');
+st.innerHTML=(Q.duel?'<div class="cards">'+Q.ph.map((p,i)=>`<div class="opt" data-i="${i}"><kbd>${i?'→':'←'}</kbd>${svg(p)}<b>${p.n}</b><small></small></div>`).join('')+'</div>':
+`${Q.ph.length?`<div class="big">${svg(Q.ph[0])}<div id="rv">${Q.nm||'?'}</div></div>`:'<div class="big"><div id="rv"></div></div>'}<div class="opts">`+Q.o.map((l,i)=>`<div class="opt" data-i="${i}"><kbd>${i+1}</kbd>${l}</div>`).join('')+'</div>');
+st.querySelectorAll('.opt').forEach(el=>el.onclick=()=>ans(+el.dataset.i));
+hud();clearInterval(tm);tm=setInterval(()=>{tl-=.1;$('tm').firstChild.style.width=Math.max(0,tl/15*100)+'%';if(tl<=0)ans(-1)},100)}
+function ans(i){if(lock||state!=='play')return;lock=1;clearInterval(tm);const ok=i===Q.ans,els=[...$('stage').querySelectorAll('.opt')];els[Q.ans].classList.add('good');if(!ok&&i>=0)els[i].classList.add('bad');
+if(Q.duel)els.forEach((e,j)=>e.querySelector('small').textContent=Q.inf[j]);else $('rv').textContent=Q.rev;
+if(ok){streak++;sc[cur]+=100+Math.round(tl*10)+streak*10;$('fb').textContent=pick(FB_OK)+(streak>2?' Série de '+streak+' !':'')}
+else{streak=0;if(mode==='solo')bat=Math.max(0,bat-10);$('fb').textContent=(i<0?'Temps écoulé. ':'')+pick(FB_KO)}
+hud();nx=setTimeout(()=>{if(mode==='solo'&&bat<=0)end();else next()},1000)}
+function end(){state='over';let t,m,s,c='#35e08a';
+if(mode==='duo'){s=`${sc[0]} — ${sc[1]}`;t=sc[0]===sc[1]?'ÉGALITÉ !':sc[0]>sc[1]?'JOUEUR 1 GAGNE !':'JOUEUR 2 GAGNE !';m='Joueur 1 contre Joueur 2';$('rec').textContent=''}
+else{const lost=bat<=0;t=lost?'GAME OVER':'TERMINÉ !';c=lost?'#ff4560':'#35e08a';m=lost?'Batterie à 0 %, ton flagship s’est éteint.':`Toutes les questions sont passées avec ${bat} % de batterie.`;s=sc[0];const nr=s>best;if(nr){best=s;try{localStorage.setItem('pb_best',s)}catch(e){}}$('rec').textContent=nr?'Nouveau record !':'Record solo : '+best}
+$('ot').textContent=t;$('ot').style.color=c;$('om').textContent=m;$('fs').textContent=s;$('over').hidden=false;setTimeout(()=>$('again').focus(),50)}
+addEventListener('keydown',e=>{const c=e.code;if(/Arrow|Enter|Space/.test(c))e.preventDefault();
+if(state==='menu'){if(c==='ArrowRight'||c==='ArrowLeft'||c==='Digit1'||c==='Digit2')mode=c==='Digit1'?'solo':c==='Digit2'?'duo':mode==='solo'?'duo':'solo';else if(c==='ArrowDown')N=NS[(NS.indexOf(N)+1)%4];else if(c==='ArrowUp')N=NS[(NS.indexOf(N)+3)%4];else if(c==='Enter')return start();sync()}
+else if(state==='turn'){if(c==='Enter'||c==='Space')ready()}
+else if(state==='over'){if(c==='Enter'||c==='KeyR')start();if(c==='Escape'){state='menu';$('over').hidden=true;$('menu').hidden=false}}
+else{if(c==='Enter'||c==='Space'){if(lock)next();return}
+if(Q.duel){if(c==='ArrowLeft'||c==='Digit1'||c==='KeyA')ans(0);if(c==='ArrowRight'||c==='Digit2'||c==='KeyD')ans(1)}
+else if(/^(Digit|Numpad)[1-4]$/.test(c))ans(+c.slice(-1)-1)}});
+</script>
+</body>
+</html>
